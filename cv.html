@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Մհեր Բեժանյան — ԻԿՄ ուսանող և AI Ավտոմատացման CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans Armenian", "Inter", system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.13), transparent 42%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #090d16;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .item-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .item-card p { font-size: 0.91rem; color: var(--muted); }
+
+    .edu-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Form */
+    form { display: grid; gap: 14px; margin-top: 12px; }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--blue); }
+    textarea { min-height: 110px; resize: vertical; }
+
+    .status {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .status.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+
+    .status.warn {
+      display: block;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+
+    .status.err {
+      display: block;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header, section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">● Բաց եմ պրակտիկայի և սկսնակ AI / վեբ նախագծերի համար</div>
+      <h1>Մհեր Բեժանյան</h1>
+      <p class="subtitle">
+        Հայ-Ռուսական (Սլավոնական) համալսարանի Ինֆորմատիկայի և կիրառական մաթեմատիկայի (ԻԿՄ) 2-րդ կուրսի ուսանող։ Ներկայումս կենտրոնացած եմ ուսման, AI ավտոմատացման, Telegram բոտերի և ժամանակակից վեբ նախագծերի ստեղծման վրա։
+      </p>
+      <div class="meta-row">
+        <span class="meta-pill">📍 Երևան, Հայաստան</span>
+        <span class="meta-pill">🎂 08.08.2007</span>
+        <span class="meta-pill">🎓 ՀՌՍՀ • ԻԿՄ (2-րդ կուրս)</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact">💬 Հարց տալ AI-ով CV-իս</a>
+        <a class="btn btn-secondary" href="https://t.me/TGAI2007_bot" target="_blank" rel="noopener noreferrer">🤖 @TGAI2007_bot</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>🎓 Կրթություն</h2>
+      <div class="item-card">
+        <div class="edu-title">Հայ-Ռուսական (Սլավոնական) համալսարան (ՀՌՍՀ / RAU)</div>
+        <div class="edu-meta">Ինֆորմատիկա և կիրառական մաթեմատիկա (ԻԿՄ) • 2-րդ կուրս</div>
+        <p>
+          Հիմնական ուղղվածությունը՝ ալգորիթմներ, ծրագրավորում և կիրառական մաթեմատիկա։ Ուսմանը զուգահեռ զարգացնում եմ գործնական հմտություններ արհեստական բանականության գործիքների և ավտոմատացման ոլորտում։
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>🛠️ Հմտություններ և Գործիքներ</h2>
+      <div class="chips">
+        <span class="chip">Make.com Ավտոմատացում</span>
+        <span class="chip">Google Gemini AI</span>
+        <span class="chip">Telegram Bot API</span>
+        <span class="chip">Custom Webhooks</span>
+        <span class="chip">HTML / CSS / JS</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">Netlify Deploy</span>
+        <span class="chip">Google Sheets &amp; Calendar</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🚀 Իմ Նախագծերը</h2>
+      <div class="grid-2">
+        <div class="item-card">
+          <h3>🤖 TGAI Telegram Բոտ</h3>
+          <p style="margin-bottom: 12px;">
+            Հեղինակային հայերեն AI օգնական՝ <code>/summary</code>, <code>/explain</code>, <code>/plan</code> և <code>/quiz</code> ֆունկցիաներով։ Կառուցված է Make.com-ով և Google Gemini AI-ով։
+          </p>
+          <a class="btn btn-secondary" style="padding: 7px 14px; font-size: 0.84rem;" href="https://t.me/TGAI2007_bot" target="_blank" rel="noopener noreferrer">Բացել բոտը ↗</a>
+        </div>
+        <div class="item-card">
+          <h3>🤩 «Խոսող» CV և Վեբ Հրապարակում</h3>
+          <p>
+            Այս կայքը միացված է Make.com Webhook → Gemini AI → Gmail սցենարին․ ցանկացած այցելու կարող է գրել հարց և ստանալ ավտոմատ անհատականացված պատասխան էլ․ փոստով։
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>📬 Հարցրու իմ «Խոսող» CV-ին</h2>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        Լրացրու ֆորման քո email-ով և հարցով․ AI-ն ավտոմատ կուղարկի պատասխանն ու համապատասխան ինֆորմացիան։
+      </p>
+      <form id="cvForm">
+        <div class="grid-2">
+          <div>
+            <label for="name">Անուն</label>
+            <input id="name" name="name" type="text" placeholder="Օր․՝ Արամ" required />
+          </div>
+          <div>
+            <label for="email">Էլ․ հասցե (Email)</label>
+            <input id="email" name="email" type="email" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+        <div>
+          <label for="message">Հարց կամ առաջարկ</label>
+          <textarea id="message" name="message" placeholder="Օր․՝ Ի՞նչ AI նախագծեր ես արել և որտե՞ղ ես սովորում։" required></textarea>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" id="submitBtn">Ուղարկել հարցումը →</button>
+        </div>
+        <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <footer>
+      © 2026 Մհեր Բեժանյան • Երևան • ՀՌՍՀ ԻԿՄ 2-րդ կուրս
+    </footer>
+  </div>
+
+  <script>
+    // Տեղադրիր քո Make Custom Webhook հղումն այստեղ (սքրինշոթում մի՛ ցուցադրիր այն)
+    const MAKE_WEBHOOK_URL = "";
+
+    const form = document.getElementById("cvForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusBox.className = "status";
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        message: document.getElementById("message").value.trim(),
+        sentAt: new Date().toISOString()
+      };
+
+      if (!MAKE_WEBHOOK_URL.trim()) {
+        statusBox.className = "status warn";
+        statusBox.textContent = "⚠️ Դեմո ռեժիմ․ Ֆորման աշխատում է։ Make-ում Webhook ստեղծելուց հետո հղումը դիր MAKE_WEBHOOK_URL-ի մեջ, որ նամակն իրականում գնա։";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Ուղարկվում է...";
+
+      try {
+        const res = await fetch(MAKE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Server error");
+        statusBox.className = "status ok";
+        status
